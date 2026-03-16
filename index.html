@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>Canada Solar Savings Calculator 2025 — Free Provincial Solar Rebate Tool</title>
+  <meta name="description" content="Free Canada solar panel savings calculator for 2025. Calculate payback period, annual savings, provincial rebates, Canada Greener Homes Grant, and 25-year ROI for BC, ON, QC, AB, SK, MB, NS, NB, PE, NL." />
+  <meta name="keywords" content="canada solar panel savings calculator 2025, solar rebate canada, canadian solar incentives, solar payback period canada, canada greener homes grant, provincial solar rebates, net metering canada, solar panel cost canada 2025, free solar calculator canada, solar energy savings canada, BC solar rebate, Ontario solar incentive, Quebec solar savings" />
+  <meta name="author" content="DarnOsint" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://DarnOsint.github.io/canada-solar-savings-calculator/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Canada Solar Savings Calculator 2025 — Free Tool" />
+  <meta property="og:description" content="Calculate your solar panel savings, rebates, and 25-year ROI for every Canadian province. Includes Canada Greener Homes Grant, net metering, and provincial incentives." />
+  <meta property="og:url" content="https://DarnOsint.github.io/canada-solar-savings-calculator/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Canada Solar Savings Calculator 2025 — Free Tool" />
+  <meta name="twitter:description" content="Free solar calculator for all Canadian provinces. Provincial electricity rates, rebates, Greener Homes Grant, net metering, 25-year projection." />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Canada Solar Savings Calculator 2025",
+    "description": "Free tool to calculate solar panel savings, rebates, and ROI for every Canadian province.",
+    "url": "https://DarnOsint.github.io/canada-solar-savings-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" },
+    "author": { "@type": "Person", "name": "DarnOsint" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- ── Donate ────────────────────────────────────────── -->
+  <div class="donate-card" style="margin-top:1.25rem;">
+    <h3>💖 Support This Free Tool</h3>
+    <p>100% free, no ads, no tracking. If this saved you time or money, please consider a small donation — it keeps the project alive!</p>
+    <div class="donate-addresses">
+      <div class="donate-row">
+        <span class="coin">₿</span>
+        <span class="coin-label">BTC</span>
+        <span class="coin-addr">bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</span>
+        <button class="copy-btn" data-addr="bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul">Copy</button>
+      </div>
+      <div class="donate-row">
+        <span class="coin">◎</span>
+        <span class="coin-label">SOL</span>
+        <span class="coin-addr">DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp</span>
+        <button class="copy-btn" data-addr="DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Header ────────────────────────────────────────── -->
+  <header>
+    <div class="header-flag">🍁</div>
+    <h1>Canada Solar Savings Calculator 2025</h1>
+    <p class="subtitle">Free provincial solar panel savings, rebate &amp; payback calculator — all 10 provinces</p>
+    <div class="badge-row">
+      <span class="badge green">100% Free</span>
+      <span class="badge blue">2025 Rates</span>
+      <span class="badge yellow">All 10 Provinces</span>
+      <span class="badge">Canada Greener Homes Grant</span>
+      <span class="badge">Net Metering</span>
+      <span class="badge">25-Year Projection</span>
+    </div>
+  </header>
+
+  <!-- ── FORM ──────────────────────────────────────────── -->
+
+  <!-- Section 1: Location -->
+  <div class="card">
+    <div class="card-title"><span class="icon">📍</span> Your Location &amp; Province</div>
+    <div class="form-grid cols-2">
+      <div class="form-group full">
+        <label for="province">Province <span class="hint">— sets electricity rate, net metering rules, and incentives</span></label>
+        <select id="province">
+          <!-- populated by JS -->
+        </select>
+      </div>
+    </div>
+
+    <div id="province-incentive-detail"></div>
+  </div>
+
+  <!-- Section 2: System & Roof -->
+  <div class="card">
+    <div class="card-title"><span class="icon">⚡</span> Solar System Size</div>
+    <div class="form-grid cols-2">
+      <div class="form-group full">
+        <label for="system-size">
+          System Size (kW) <span class="hint">— typical home: 5–10 kW</span>
+        </label>
+        <div class="range-wrapper">
+          <div class="range-value-row">
+            <span>1 kW</span>
+            <span class="range-value-display" id="system-size-display">6.0 kW</span>
+            <span>20 kW</span>
+          </div>
+          <input type="range" id="system-size" min="1" max="20" step="0.5" value="6" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="monthly-bill">Monthly Electricity Bill (CAD $) <span class="hint">— before solar</span></label>
+        <input type="number" id="monthly-bill" min="20" max="2000" step="5" value="150" placeholder="e.g. 150" />
+      </div>
+
+      <div class="form-group">
+        <label for="install-cost">Installation Cost (CAD $) <span class="hint">— before tax &amp; rebates</span></label>
+        <input type="number" id="install-cost" min="2000" max="200000" step="500" value="18000" placeholder="e.g. 18000" />
+      </div>
+    </div>
+    <p class="text-muted mt-1" style="font-size:0.8rem;" id="install-cost-range"></p>
+  </div>
+
+  <!-- Section 3: Incentives & Options -->
+  <div class="card">
+    <div class="card-title"><span class="icon">🏛️</span> Incentives &amp; Options</div>
+    <div class="form-grid cols-2">
+      <div class="form-group">
+        <label for="net-metering">Net Metering / Feed-in Tariff</label>
+        <select id="net-metering">
+          <option value="yes">Yes — eligible for net metering</option>
+          <option value="no">No — no net metering in my area</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="justify-content:flex-end;">
+        <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+          <input type="checkbox" id="federal-grant" checked
+            style="width:18px;height:18px;accent-color:var(--accent);flex-shrink:0;" />
+          Apply Canada Greener Homes Grant (up to $5,600)
+        </label>
+      </div>
+    </div>
+
+    <div class="info-box green-box mt-2">
+      <strong>Canada Greener Homes Grant (2025):</strong> Up to <strong>$5,600 CAD</strong> for eligible homeowners.
+      Includes up to $5,000 for solar PV ($1,000/kW, max 5 kW) plus up to $600 for an EnerGuide home evaluation.
+      Requires pre- and post-retrofit EnerGuide audits. Check
+      <a href="https://www.canada.ca/en/natural-resources-canada/news/2021/05/canada-greener-homes-grant.html"
+         target="_blank" rel="noopener" style="color:var(--green);">NRCan for current program status</a>.
+    </div>
+
+    <div class="info-box yellow-box mt-2">
+      <strong>HST/GST on Solar:</strong> The federal government removed GST/HST on new residential solar installations
+      effective April 20, 2024 (Budget 2024). Provincial portion varies — this calculator applies your province's
+      effective rate. Consult a tax professional for confirmation.
+    </div>
+  </div>
+
+  <!-- Calculate button -->
+  <button class="btn-calculate" id="calculate-btn">
+    ☀️ Calculate My Solar Savings
+  </button>
+
+  <!-- ── RESULTS ────────────────────────────────────────── -->
+  <div id="results-section">
+
+    <div class="card" style="border-color:rgba(34,197,94,0.4);">
+      <div class="card-title"><span class="icon">✅</span> Results for <span id="results-province-name"></span></div>
+
+      <!-- KPI grid -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Year 1 Savings</div>
+          <div class="kpi-value" id="kpi-annual-savings">—</div>
+          <div class="kpi-sub">CAD / year</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Payback Period</div>
+          <div class="kpi-value yellow" id="kpi-payback">—</div>
+          <div class="kpi-sub">break-even</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">25-Year Savings</div>
+          <div class="kpi-value" id="kpi-25yr-savings">—</div>
+          <div class="kpi-sub">CAD total</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Net Lifetime ROI</div>
+          <div class="kpi-value" id="kpi-roi">—</div>
+          <div class="kpi-sub">profit over 25 yrs</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Annual Production</div>
+          <div class="kpi-value blue" id="kpi-kwh">—</div>
+          <div class="kpi-sub">kWh/year</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">CO₂ Offset (25 yr)</div>
+          <div class="kpi-value blue" id="kpi-co2">—</div>
+          <div class="kpi-sub">tonnes CO₂</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Net Install Cost</div>
+          <div class="kpi-value orange" id="kpi-net-cost">—</div>
+          <div class="kpi-sub">after rebates</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Your Rate</div>
+          <div class="kpi-value blue" id="kpi-rate">—</div>
+          <div class="kpi-sub">current (yr 1)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cost breakdown -->
+    <div class="card">
+      <div class="card-title"><span class="icon">💰</span> Installation Cost &amp; Rebates</div>
+      <div class="projection-scroll">
+        <table class="breakdown-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Amount (CAD)</th>
+            </tr>
+          </thead>
+          <tbody id="cost-breakdown"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Energy breakdown -->
+    <div class="card">
+      <div class="card-title"><span class="icon">🔋</span> Energy &amp; Savings Breakdown</div>
+      <div class="projection-scroll">
+        <table class="breakdown-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody id="energy-breakdown"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CO2 offset -->
+    <div class="card">
+      <div class="card-title"><span class="icon">🌿</span> Environmental Impact (25 Years)</div>
+      <div class="co2-section">
+        <div class="co2-bar-track">
+          <div class="co2-bar-fill" id="co2-bar" style="width:0%"></div>
+        </div>
+        <div class="co2-labels">
+          <span>0 kg CO₂</span>
+          <span><strong id="co2-kg">—</strong> kg CO₂ offset</span>
+        </div>
+        <div class="info-box mt-2">
+          Over 25 years, your system will offset approximately
+          <strong><span id="co2-kg"></span> kg of CO₂</strong> —
+          equivalent to taking <strong><span id="co2-car-km"></span> km</strong> of car travel off the road,
+          or planting roughly <strong><span id="co2-trees"></span> trees</strong>.
+        </div>
+      </div>
+    </div>
+
+    <!-- 25-year projection table -->
+    <div class="card">
+      <div class="card-title"><span class="icon">📈</span> 25-Year Savings Projection</div>
+      <p class="text-muted" style="font-size:0.8rem;margin-bottom:0.75rem;">
+        Includes 2.5%/yr electricity rate inflation, 0.5%/yr panel degradation, and inverter replacement at year 12.
+        ★ = payback year.
+      </p>
+      <div class="projection-scroll">
+        <table class="projection-table">
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Rate ($/kWh)</th>
+              <th>Production (kWh)</th>
+              <th>Gross Savings</th>
+              <th>Inverter</th>
+              <th>Net Savings</th>
+              <th>Cumulative</th>
+            </tr>
+          </thead>
+          <tbody id="projection-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="info-box mt-2">
+      <strong>Disclaimer:</strong> This calculator provides estimates for informational purposes only.
+      Actual savings depend on local shading, roof angle and orientation, utility rate changes, installation quality,
+      equipment choices, and program eligibility. Always consult a certified solar installer and financial advisor
+      before making purchasing decisions. Program availability (Canada Greener Homes Grant) is subject to government
+      budget cycles — verify current status at
+      <a href="https://www.nrcan.gc.ca/" target="_blank" rel="noopener" style="color:var(--accent);">NRCan.gc.ca</a>.
+    </div>
+
+  </div><!-- /results-section -->
+
+  <!-- ── About / SEO ───────────────────────────────────── -->
+  <div class="card" style="margin-top:1.5rem;">
+    <div class="card-title"><span class="icon">ℹ️</span> About This Calculator</div>
+    <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;">
+      The <strong>Canada Solar Savings Calculator 2025</strong> is a free, open-source tool designed to help Canadian
+      homeowners understand the financial benefits of going solar. It incorporates 2025 provincial electricity rates
+      for all ten provinces, real peak sun hour data, the federal <strong>Canada Greener Homes Grant</strong>
+      (up to $5,600), provincial incentive programs, <strong>net metering</strong> credit calculations, HST/GST
+      treatment, and a full <strong>25-year savings projection</strong> with electricity rate inflation and panel
+      degradation modelled in.
+    </p>
+    <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-top:0.75rem;">
+      Whether you are in <strong>British Columbia</strong> on BC Hydro rates ($0.1327/kWh),
+      <strong>Ontario</strong> on TOU rates (~$0.148/kWh blended),
+      <strong>Quebec</strong> on Hydro-Québec's very low rates ($0.0699/kWh),
+      <strong>Alberta</strong> with its high grid emissions and strong sun (~$0.18/kWh),
+      or any other province — this tool gives you province-specific numbers instantly, for free.
+    </p>
+    <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.7;margin-top:0.75rem;">
+      <strong>Keywords:</strong> canada solar panel savings calculator 2025, solar rebate canada,
+      solar payback period canada, canada greener homes grant, net metering canada, bc solar incentive,
+      ontario solar rebate 2025, quebec solar calculator, alberta solar panels, solar panel cost canada.
+    </p>
+  </div>
+
+  <!-- ── Footer donate ─────────────────────────────────── -->
+  <div class="donate-card" style="margin-top:1.5rem;">
+    <h3>💖 Keep This Tool Free</h3>
+    <p>No ads, no subscriptions, no data collection. If this tool helped you, a small crypto donation keeps it running.</p>
+    <div class="donate-addresses">
+      <div class="donate-row">
+        <span class="coin">₿</span>
+        <span class="coin-label">BTC</span>
+        <span class="coin-addr">bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</span>
+        <button class="copy-btn" data-addr="bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul">Copy</button>
+      </div>
+      <div class="donate-row">
+        <span class="coin">◎</span>
+        <span class="coin-label">SOL</span>
+        <span class="coin-addr">DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp</span>
+        <button class="copy-btn" data-addr="DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp">Copy</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page-wrapper -->
+
+<!-- ── Footer ────────────────────────────────────────────── -->
+<footer>
+  <p>
+    <strong>Canada Solar Savings Calculator 2025</strong> — Free &amp; Open Source<br />
+    Built by <a href="https://github.com/DarnOsint" target="_blank" rel="noopener">DarnOsint</a> &nbsp;|&nbsp;
+    <a href="https://github.com/DarnOsint/canada-solar-savings-calculator" target="_blank" rel="noopener">View on GitHub</a> &nbsp;|&nbsp;
+    MIT License
+  </p>
+  <p style="margin-top:0.5rem;">
+    Rates current as of 2025. Not financial advice. Always verify with your utility and a certified solar installer.
+  </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
